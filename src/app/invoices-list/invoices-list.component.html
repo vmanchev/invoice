@@ -1,0 +1,36 @@
+<div class="row">
+  <div class="col text-end">
+    <button class="btn btn-primary" routerLink="/create">Нова фактура</button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>№</th>
+          <th>Дата</th>
+          <th>Клиент</th>
+          <th>Сума</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngIf="invoices.length">
+          <tr *ngFor="let invoice of invoices" [routerLink]="['/invoice', invoice.idx]">
+            <td>{{ invoice.idx }}</td>
+            <td>{{ invoice.date | date : 'dd.MM.yyyy' }}</td>
+            <td>{{ invoice.client.name }}</td>
+            <td>{{ invoice.total }} лв</td>
+          </tr>
+        </ng-container>
+
+        <ng-container *ngIf="!invoices.length">
+          <tr>
+            <td colspan="4" class="text-center">Не бяха открити фактури!</td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+</div>

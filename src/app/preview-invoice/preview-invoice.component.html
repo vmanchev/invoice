@@ -1,0 +1,114 @@
+<div class="container" *ngIf="invoice">
+  <div class="row mb-3">
+    <div class="col-5">
+      <div class="card">
+        <div class="card-header">Клиент</div>
+        <div class="card-body">
+          <div class="row mb-3">
+            <div class="col">
+              <div>{{ invoice.client.name }}</div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-6">ЕИК №: {{ invoice.client.eik }}</div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-6">ДДС №: {{ invoice.client.vat }}</div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col">
+              {{ invoice.client.address }}
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col">МОЛ: {{ invoice.client.mol }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-2 text-center">
+      <h2>Фактура</h2>
+      <h4>№{{ invoice.idx }}</h4>
+      <h6>{{ invoice.date | date : 'dd.MM.yyyy' }}</h6>
+    </div>
+
+    <div class="col-5">
+      <div class="card">
+        <div class="card-header">Доставчик</div>
+        <div class="card-body">
+          <div class="row mb-3">
+            <div class="col">
+              <div>{{ invoice.seller.name }}</div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-6">ЕИК №: {{ invoice.seller.eik }}</div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-6">ДДС №: {{ invoice.seller.vat }}</div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col">
+              {{ invoice.seller.address }}
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col">МОЛ: {{ invoice.seller.mol }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col">
+      <table class="table">
+        <thead>
+          <tr>
+            <th class="col-6">Продукт/услуга</th>
+            <th class="col-2" class="text-end">Ед. цена</th>
+            <th class="col-2" class="text-end">К-во</th>
+            <th class="col-2" class="text-end">Общо</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of invoice.items">
+            <td>{{ item.name }}</td>
+            <td class="text-end">{{ item.unitPrice }}</td>
+            <td class="text-end">{{ item.quantity }}</td>
+            <td class="text-end">{{ item.totalPrice }}</td>
+          </tr>
+        </tbody>
+
+        <tfoot>
+          <tr>
+            <td colspan="3" class="text-end">Междинна сума:</td>
+            <td class="text-end">{{ invoice.subTotal }}</td>
+          </tr>
+
+          <tr>
+            <td colspan="3" class="text-end">ДДС 20%:</td>
+            <td class="text-end">{{ invoice.vat }}</td>
+          </tr>
+
+          <tr>
+            <td colspan="3" class="text-end">ОБЩО:</td>
+            <td class="text-end">{{ invoice.total }}</td>
+          </tr>
+
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,351 @@
+<form [formGroup]="form" (submit)="onSubmit()">
+  <div class="row mb-3">
+    <div class="col-6">
+      <div class="card">
+        <div class="card-header">Клиент</div>
+        <div class="card-body" [formGroup]="form.controls.client">
+          <div class="row mb-3">
+            <div class="col">
+              <div class="form-floating">
+                <input
+                  formControlName="name"
+                  placeholder="Име"
+                  type="text"
+                  class="form-control"
+                  [ngClass]="{
+                    'is-valid':
+                      isSubmitted && form.controls.client.controls.name.valid,
+                    'is-invalid':
+                      isSubmitted && form.controls.client.controls.name.invalid
+                  }"
+                />
+                <label>Име</label>
+                <div class="invalid-feedback">Въведете името на клиента</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col">
+              <div class="form-floating">
+                <input
+                  formControlName="eik"
+                  placeholder="ЕИК"
+                  type="text"
+                  class="form-control"
+                  [ngClass]="{
+                    'is-valid':
+                      isSubmitted && form.controls.client.controls.eik.valid,
+                    'is-invalid':
+                      isSubmitted && form.controls.client.controls.eik.invalid
+                  }"
+                />
+                <label>ЕИК №</label>
+                <div class="invalid-feedback">Въведете ЕИК на клиента</div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="form-floating">
+                <input
+                  formControlName="vat"
+                  placeholder="ДДС номер"
+                  type="text"
+                  class="form-control"
+                  [ngClass]="{
+                    'is-valid':
+                      isSubmitted && form.controls.client.controls.vat.valid,
+                    'is-invalid':
+                      isSubmitted && form.controls.client.controls.vat.invalid
+                  }"
+                />
+                <label>ДДС №</label>
+                <div class="invalid-feedback">
+                  Въведете ДДС номер на клиента
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col">
+              <div class="form-floating">
+                <input
+                  formControlName="address"
+                  placeholder="Адрес"
+                  type="text"
+                  class="form-control"
+                  [ngClass]="{
+                    'is-valid':
+                      isSubmitted &&
+                      form.controls.client.controls.address.valid,
+                    'is-invalid':
+                      isSubmitted &&
+                      form.controls.client.controls.address.invalid
+                  }"
+                />
+                <label>Адрес</label>
+                <div class="invalid-feedback">Въведете адрес на клиента</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col">
+              <div class="form-floating">
+                <input
+                  formControlName="mol"
+                  placeholder="МОЛ"
+                  type="text"
+                  class="form-control"
+                  [ngClass]="{
+                    'is-valid':
+                      isSubmitted && form.controls.client.controls.mol.valid,
+                    'is-invalid':
+                      isSubmitted && form.controls.client.controls.mol.invalid
+                  }"
+                />
+                <label>МОЛ</label>
+                <div class="invalid-feedback">Въведете МОЛ на клиента</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6">
+      <div class="card">
+        <div class="card-header">Доставчик</div>
+        <div class="card-body" [formGroup]="form.controls.seller">
+          <div class="row mb-3">
+            <div class="col">
+              <div class="form-floating">
+                <input
+                  formControlName="name"
+                  readonly
+                  placeholder="Име"
+                  type="text"
+                  class="form-control"
+                  [ngClass]="{
+                    'is-valid':
+                      isSubmitted && form.controls.seller.controls.name.valid,
+                    'is-invalid':
+                      isSubmitted &&
+                      form.controls.seller.controls.name.invalid
+                  }"
+                />
+                <label>Име</label>
+                <div class="invalid-feedback">Въведете името на клиента</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col">
+              <div class="form-floating">
+                <input
+                  formControlName="eik"
+                  readonly
+                  placeholder="ЕИК"
+                  type="text"
+                  class="form-control"
+                  [ngClass]="{
+                    'is-valid':
+                      isSubmitted && form.controls.seller.controls.eik.valid,
+                    'is-invalid':
+                      isSubmitted && form.controls.seller.controls.eik.invalid
+                  }"
+                />
+                <label>ЕИК №</label>
+                <div class="invalid-feedback">Въведете ЕИК на клиента</div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="form-floating">
+                <input
+                  formControlName="vat"
+                  readonly
+                  placeholder="ДДС номер"
+                  type="text"
+                  class="form-control"
+                  [ngClass]="{
+                    'is-valid':
+                      isSubmitted && form.controls.seller.controls.vat.valid,
+                    'is-invalid':
+                      isSubmitted && form.controls.seller.controls.vat.invalid
+                  }"
+                />
+                <label>ДДС №</label>
+                <div class="invalid-feedback">
+                  Въведете ДДС номер на клиента
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col">
+              <div class="form-floating">
+                <input
+                  formControlName="address"
+                  readonly
+                  placeholder="Адрес"
+                  type="text"
+                  class="form-control"
+                  [ngClass]="{
+                    'is-valid':
+                      isSubmitted &&
+                      form.controls.seller.controls.address.valid,
+                    'is-invalid':
+                      isSubmitted &&
+                      form.controls.seller.controls.address.invalid
+                  }"
+                />
+                <label>Адрес</label>
+                <div class="invalid-feedback">Въведете адрес на клиента</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col">
+              <div class="form-floating">
+                <input
+                  formControlName="mol"
+                  readonly
+                  placeholder="МОЛ"
+                  type="text"
+                  class="form-control"
+                  [ngClass]="{
+                    'is-valid':
+                      isSubmitted && form.controls.seller.controls.mol.valid,
+                    'is-invalid':
+                      isSubmitted && form.controls.seller.controls.mol.invalid
+                  }"
+                />
+                <label>МОЛ</label>
+                <div class="invalid-feedback">Въведете МОЛ на клиента</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col">
+      <table class="table">
+        <thead>
+          <tr>
+            <th class="col-5">Продукт/услуга</th>
+            <th class="col-2">Ед. цена</th>
+            <th class="col-2">К-во</th>
+            <th class="col-2">Общо</th>
+            <th class="col-1">&nbsp;</th>
+          </tr>
+        </thead>
+
+        <tbody formArrayName="items">
+          <ng-container *ngFor="let item of items.controls; let i = index">
+            <tr [formGroup]="item">
+              <td>
+                <input
+                  formControlName="name"
+                  type="text"
+                  class="form-control"
+                  id="name"
+                  [ngClass]="{
+                    'is-valid':
+                      isSubmitted && item.controls.name.valid,
+                    'is-invalid':
+                      isSubmitted && item.controls.name.invalid
+                  }"
+                />
+
+                <div class="invalid-feedback">
+                  Въведете името стоката или услугата
+                </div>
+              </td>
+
+              <td>
+                <input
+                  formControlName="unitPrice"
+                  type="number"
+                  min="0"
+                  class="form-control"
+                  id="unitPrice"
+                  (input)="calculateItemTotal(i)"
+                  [ngClass]="{
+                    'is-valid':
+                      isSubmitted && item.controls.unitPrice.valid,
+                    'is-invalid':
+                      isSubmitted && item.controls.unitPrice.invalid
+                  }"
+                />
+
+                <div class="invalid-feedback">
+                  Въведете ед. цена
+                </div>
+              </td>
+
+              <td>
+                <input
+                  formControlName="quantity"
+                  type="number"
+                  min="0"
+                  class="form-control"
+                  id="quantity"
+                  (input)="calculateItemTotal(i)"
+                  [ngClass]="{
+                    'is-valid':
+                      isSubmitted && item.controls.quantity.valid,
+                    'is-invalid':
+                      isSubmitted && item.controls.quantity.invalid
+                  }"
+                />
+              </td>
+
+              <td>
+                <input
+                  formControlName="totalPrice"
+                  type="number"
+                  min="0"
+                  class="form-control"
+                  id="totalPrice"
+                  readonly
+                />
+              </td>
+
+              <td class="text-center">
+                <button type="button" class="btn btn-danger" *ngIf="i > 0" (click)="deleteItem(i)">X</button>
+              </td>
+
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col">
+      <button type="button" class="btn btn-primary" (click)="addItem()">Добави нов ред</button>
+    </div>
+    <div class="col d-flex justify-content-end gap-3">
+      <button type="button" class="btn btn-outline-primary" (click)="onCancel()">Отказ</button>
+      <button type="submit" class="btn btn-primary">Запази</button>
+    </div>
+  </div>
+
+</form>
+
+<ng-template #successDialog>
+  <div class="text-center">
+    <div class="alert alert-success" role="alert">
+      Фактурата беше запазена успешно!
+    </div>
+  </div>
+</ng-template>

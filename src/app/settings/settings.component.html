@@ -1,0 +1,125 @@
+<div class="row justify-content-md-center">
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-header">Настройки на системата</div>
+      <div class="card-body">
+        <form [formGroup]="form" (submit)="onSubmit()">
+          <div class="row mb-3">
+            <label for="name" class="col-sm-3 col-form-label"
+              >Име на фирмата</label
+            >
+            <div class="col-sm-9">
+              <input
+                formControlName="name"
+                type="text"
+                class="form-control"
+                id="name"
+                [ngClass]="{
+                'is-valid': isSubmitted && form.controls.name.valid,
+                'is-invalid': isSubmitted && form.controls.name.invalid
+              }"
+              />
+
+              <div class="invalid-feedback">
+                Въведете името на Вашата фирма
+              </div>
+
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label for="eik" class="col-sm-3 col-form-label">ЕИК №</label>
+            <div class="col-sm-9">
+              <input
+                formControlName="eik"
+                type="text"
+                class="form-control"
+                id="eik"
+                [ngClass]="{
+                  'is-valid': isSubmitted && form.controls.eik.valid,
+                  'is-invalid': isSubmitted && form.controls.eik.invalid
+                }"
+              />
+
+              <div class="invalid-feedback">
+                Въведете ЕИК на Вашата фирма (9 знака)
+              </div>
+
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label for="vat" class="col-sm-3 col-form-label">ДДС №</label>
+            <div class="col-sm-9">
+              <input
+                formControlName="vat"
+                type="text"
+                class="form-control"
+                id="vat"
+                [ngClass]="{
+                  'is-valid': isSubmitted && form.controls.vat.valid,
+                  'is-invalid': isSubmitted && form.controls.vat.invalid
+                }"
+              />
+
+              <div class="invalid-feedback">
+                Въведете ДДС номер на Вашата фирма (BG + 9 знака)
+              </div>
+
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label for="address" class="col-sm-3 col-form-label">Адрес</label>
+            <div class="col-sm-9">
+              <input
+                formControlName="address"
+                type="text"
+                class="form-control"
+                id="address"
+                [ngClass]="{
+                  'is-valid': isSubmitted && form.controls.address.valid,
+                  'is-invalid': isSubmitted && form.controls.address.invalid
+                }"
+              />
+              <div class="invalid-feedback">
+                Въведете адреса на Вашата фирмата
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label for="mol" class="col-sm-3 col-form-label">МОЛ:</label>
+            <div class="col-sm-9">
+              <input
+                formControlName="mol"
+                type="text"
+                class="form-control"
+                id="mol"
+                [ngClass]="{
+                  'is-valid': isSubmitted && form.controls.mol.valid,
+                  'is-invalid': isSubmitted && form.controls.mol.invalid
+                }"
+              />
+
+              <div class="invalid-feedback">
+                Въведете името на материално-отговорното лице на Вашата фирма
+              </div>
+
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Запази</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #successDialog>
+  <div class="text-center">
+    <div class="alert alert-success" role="alert">
+      Настройките бяха запазени успешно!
+    </div>
+  </div>
+</ng-template>
